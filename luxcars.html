@@ -318,7 +318,12 @@ video:not(.loaded){opacity:0}video.loaded{opacity:1}
 #btt.vis{opacity:1;pointer-events:all}
 #btt:hover{background:var(--gold);color:var(--bg)}
 #ck{position:fixed;bottom:0;left:0;right:0;z-index:800;background:var(--surface);border-top:1px solid var(--gold);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;animation:fadeUp .5s ease 1s both}
-#ck.hid{transform:translateY(100%);opacity:0;transition:all .4s ease;pointer-events:none}
+/* Update this in your <style> block */
+#ck.hid {
+  display: none !important; /* This forces it to vanish instantly */
+  opacity: 0;
+  pointer-events: none;
+}
 
 /* ARRIVAL RIBBON */
 .arr-rib{position:absolute;top:14px;right:-30px;background:var(--ruby);color:white;font-size:.58rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.25rem 2.8rem;transform:rotate(45deg)}
@@ -1713,7 +1718,9 @@ function sp(id){
   const nav=document.getElementById('nav');
   const waf=document.getElementById('waf');
   const btt=document.getElementById('btt');
-  const ck=document.getElementById('ck');
+  const ck = document.getElementById('ck');
+  ck.classList.add('hid'); 
+  localStorage.setItem('cookiesAccepted', 'true');
   if(ft)ft.style.display=isAdmin?'none':'block';
   if(nav)nav.style.display=isAdmin?'none':'block';
   if(waf)waf.style.display=isAdmin?'none':'flex';
